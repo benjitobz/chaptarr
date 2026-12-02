@@ -1589,14 +1589,7 @@ namespace NzbDrone.Core.Books
 
         protected override bool ShouldSkipChildAdd(Author entity, Book remoteChild)
         {
-            var index = _bookRefreshMatchingIndex;
-            if (index == null || !index.HasConsumedStableWorkOverlap(remoteChild))
-            {
-                return false;
-            }
-
-            _logger.Info("[REFRESH-DUP-GUARD] Remote book '{0}' shares stable work identity with a local book already matched in this refresh pass; skipping duplicate add", remoteChild?.Title);
-            return true;
+            return false;
         }
 
         protected override Tuple<Book, List<Book>> GetMatchingExistingChildren(List<Book> existingChildren, Book remote, RefreshContext context)

@@ -3674,7 +3674,7 @@ namespace NzbDrone.Core.MediaFiles.BookImport
             }
 
             var t = s.Trim().ToLowerInvariant();
-            var sb = new StringBuilder(t.Length);
+            var sb = new System.Text.StringBuilder(t.Length);
             foreach (var ch in t)
             {
                 if (char.IsLetterOrDigit(ch))

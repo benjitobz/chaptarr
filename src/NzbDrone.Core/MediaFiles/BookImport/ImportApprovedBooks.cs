@@ -1869,8 +1869,6 @@ namespace NzbDrone.Core.MediaFiles.BookImport
                                 _recentCalibreIdsByEditionId[bookFile.EditionId] = (bookFile.CalibreId, DateTime.UtcNow);
                             }
 
-                            PushCalibreIdentity(bookFile, localBook, calibreRoot.CalibreSettings);
-
                             if (!copyOnly && !calibreSource.PathEquals(bookFile.Path))
                             {
                                 _diskProvider.DeleteFile(calibreSource);
@@ -2237,7 +2235,7 @@ namespace NzbDrone.Core.MediaFiles.BookImport
                 }
 
                 if (inputFiles.All(p => Path.GetExtension(p).Equals(".m4b", StringComparison.OrdinalIgnoreCase)) &&
-                    (inputFiles.Length == 1 || qualityProfile?.MergeMultiPartFiles != true))
+                    (inputFiles.Length == 1 || first.Author?.QualityProfile?.Value?.MergeMultiPartFiles != true))
                 {
                     return (bookDecisions, null, false, null, null);
                 }

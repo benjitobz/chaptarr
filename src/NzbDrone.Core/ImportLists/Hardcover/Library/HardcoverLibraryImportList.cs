@@ -701,6 +701,23 @@ namespace NzbDrone.Core.ImportLists.Hardcover.Library
             return CleanupListItems(results);
         }
 
+        private void RecordFetchStatus(bool preview, bool success)
+        {
+            if (preview)
+            {
+                return;
+            }
+
+            if (success)
+            {
+                _importListStatusService.RecordSuccess(Definition.Id);
+            }
+            else
+            {
+                _importListStatusService.RecordFailure(Definition.Id);
+            }
+        }
+
         public void CommitState()
         {
             if (_pendingState == null)
