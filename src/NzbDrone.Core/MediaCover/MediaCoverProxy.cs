@@ -17,8 +17,6 @@ namespace NzbDrone.Core.MediaCover
         void ProxyRemoteUrls(IEnumerable<MediaCover> covers);
 
         string GetUrl(string hash);
-        byte[] GetImage(string hash);
-
         bool IsProxyUrl(string url);
         bool TryResolveProxyUrl(string url, out string resolved);
         byte[] GetImageFromUrl(string url);
