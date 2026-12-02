@@ -1910,7 +1910,6 @@ namespace Chaptarr.Api.V1.Books
             RestoreProxiedCoverUrls(model?.Editions, book?.Editions);
             var explicitEditionSelectionChange = ShouldPinExplicitEditionSelection(pinExplicitEditionChange, beforeMonitoredEditionId, model?.Editions);
             var shouldPinExplicitEditionSelection = !bookResource.AnyEditionOkSpecified && explicitEditionSelectionChange;
-            var shouldSkipEditionRepair = ShouldSkipEditionRepairForPartialFacadeCompat(pinExplicitEditionChange, facadeContext, beforeMonitoredEditionId, book?.Editions, model?.Editions);
 
             // Repair needs the same file evidence as insertion and housekeeping, loaded once.
             var repairFileCounts = model.Editions.Count(edition => edition.Monitored) == 1
