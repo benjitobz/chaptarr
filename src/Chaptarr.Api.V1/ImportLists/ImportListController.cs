@@ -1,27 +1,15 @@
 using System;
-<<<<<<< HEAD
-using System.Collections.Generic;
-using System.Linq;
-=======
 using NzbDrone.Core.ThingiProvider;
 using FluentValidation;
 using FluentValidation.Results;
 using NzbDrone.Core.Books;
->>>>>>> origin/develop
 using Chaptarr.Http;
 using Microsoft.AspNetCore.Mvc;
 using NzbDrone.Core.Datastore;
 using NzbDrone.Core.ImportLists;
-<<<<<<< HEAD
-using NzbDrone.Core.ImportLists.Items;
-using NzbDrone.Core.MediaCover;
-using NzbDrone.Core.Validation;
-using NzbDrone.Core.Validation.Paths;
-=======
 using NzbDrone.Core.Profiles.Metadata;
 using NzbDrone.Core.Profiles.Qualities;
 using NzbDrone.Core.RootFolders;
->>>>>>> origin/develop
 
 namespace Chaptarr.Api.V1.ImportLists
 {
@@ -36,29 +24,15 @@ namespace Chaptarr.Api.V1.ImportLists
         private readonly IMapCoversToLocal _coverMapper;
 
         public ImportListController(IImportListFactory importListFactory,
-<<<<<<< HEAD
                                     IImportListItemService importListItemService,
                                     IMapCoversToLocal coverMapper,
-                                    QualityProfileExistsValidator qualityProfileExistsValidator,
-                                    MetadataProfileExistsValidator metadataProfileExistsValidator)
-            : base(importListFactory, "importlist", ResourceMapper, BulkResourceMapper)
-        {
-            _importListItemService = importListItemService;
-            _coverMapper = coverMapper;
-
-            var requiresGenericAddedAuthorSettings = (ImportListResource r) =>
-                r?.Implementation != "HardcoverLibraryImportList" &&
-                r?.Implementation != "GoodreadsBookshelf" &&
-                r?.Implementation != "GoodreadsListImportList" &&
-                r?.Implementation != "GoodreadsSeriesImportList";
-
-            SharedValidator.When(requiresGenericAddedAuthorSettings, () =>
-=======
             Lazy<IQualityProfileService> qualityProfileService,
             Lazy<IMetadataProfileService> metadataProfileService,
             Lazy<IRootFolderService> rootFolderService)
             : base(importListFactory, "importlist", ResourceMapper, new ImportListBulkResourceMapper(qualityProfileService, metadataProfileService, rootFolderService))
         {
+            _importListItemService = importListItemService;
+            _coverMapper = coverMapper;
             _qualityProfileService = qualityProfileService;
             _metadataProfileService = metadataProfileService;
             SharedValidator.RuleFor(resource => resource.ShouldMonitor)
@@ -66,7 +40,6 @@ namespace Chaptarr.Api.V1.ImportLists
                 .WithMessage("Monitoring must be None, SpecificBook, or EntireAuthor");
             // Disabled providers skip Test, but their saved destinations must still be valid.
             SharedValidator.RuleFor(resource => resource).Custom((resource, context) =>
->>>>>>> origin/develop
             {
                 if (resource.EnableAutomaticAdd || ProviderConfigTypeCache.Find(resource.ConfigContract) == null) return;
                 var definition = ResourceMapper.ToModel(resource);
