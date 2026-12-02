@@ -2235,7 +2235,7 @@ namespace NzbDrone.Core.MediaFiles.BookImport
                 }
 
                 if (inputFiles.All(p => Path.GetExtension(p).Equals(".m4b", StringComparison.OrdinalIgnoreCase)) &&
-                    (inputFiles.Length == 1 || first.Author?.QualityProfile?.Value?.MergeMultiPartFiles != true))
+                    inputFiles.Length == 1)
                 {
                     return (bookDecisions, null, false, null, null);
                 }
