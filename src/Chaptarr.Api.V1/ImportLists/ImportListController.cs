@@ -1,4 +1,8 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
+using NzbDrone.Core.ImportLists.Items;
+using NzbDrone.Core.MediaCover;
 using NzbDrone.Core.ThingiProvider;
 using FluentValidation;
 using FluentValidation.Results;
