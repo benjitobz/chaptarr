@@ -19,6 +19,10 @@ namespace NzbDrone.Core.Download.TrackedDownloads
         public bool IsTrackable { get; set; }
         public int MissingAuthoritativeMediaFileAttempts { get; set; }
         public int ArchiveExtractionAttempts { get; set; }
+        public bool CleanupCheckFailed { get; set; }
+        public bool SlowCleanupProbeReported { get; set; }
+        public bool CleanupDeletionRefused { get; set; }
+        public bool AwaitingImportConfirmation { get; set; }
 
         public TrackedDownload()
         {
@@ -34,6 +38,12 @@ namespace NzbDrone.Core.Download.TrackedDownloads
         public void Warn(params TrackedDownloadStatusMessage[] statusMessages)
         {
             Status = TrackedDownloadStatus.Warning;
+            StatusMessages = statusMessages;
+        }
+
+        public void Wait(params TrackedDownloadStatusMessage[] statusMessages)
+        {
+            Status = TrackedDownloadStatus.Ok;
             StatusMessages = statusMessages;
         }
 

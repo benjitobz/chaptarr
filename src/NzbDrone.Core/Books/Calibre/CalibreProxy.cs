@@ -600,11 +600,11 @@ namespace NzbDrone.Core.Books.Calibre
         {
             var edition = file.Edition;
             var book = edition.Book;
-            var serieslink = CalibreSeriesSelector.Select(book);
+            var serieslink = BookSeries.Select(book);
 
             var series = serieslink?.Series.Value;
             double? seriesIndex = null;
-            if (double.TryParse(serieslink?.Position, out var index))
+            if (double.TryParse(serieslink?.Position, System.Globalization.NumberStyles.AllowDecimalPoint | System.Globalization.NumberStyles.AllowLeadingSign, System.Globalization.CultureInfo.InvariantCulture, out var index))
             {
                 _logger.Trace("Parsed '{0}' as '{1}'", serieslink.Position, index);
                 seriesIndex = index;
