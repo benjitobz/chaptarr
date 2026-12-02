@@ -3,7 +3,7 @@ using NzbDrone.Core.Datastore.Migration.Framework;
 
 namespace NzbDrone.Core.Datastore.Migration
 {
-    [Migration(109)]
+    [Migration(131)]
     public class add_chapter_backfill_log : NzbDroneMigrationBase
     {
         protected override void MainDbUpgrade()
